@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  
+    --color-theme-bg: #1c2027;
+  --color-theme-paper: #f6ebd4;
+  --color-theme-paper-light: #faf6eb;
+  --color-theme-text-light: #faf6eb;
+  --color-theme-terracotta: #cc5b36;
+  --color-theme-terracotta-dark: #b54724;
+  --color-theme-mustard: #d4a76a;
+  --color-theme-ink: #2b2824;
+  --color-theme-ink-light: #5a544c;
+  --color-theme-sage: #758c6e;
+}
+
+body {
+  background-color: var(--color-theme-bg);
+  /* 
+    Traditional Japanese Seigaiha (Blue Ocean Waves) watermark pattern.
+    Built in CSS using overlapping radial gradients to simulate textured Washi paper fibers.
+    Layered with a subtle geometric hemp-leaf (Asanha) SVG pattern for premium detail.
+  */
+  background-image: 
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z M0 0 L40 40 L0 80 Z M80 0 L40 40 L80 80 Z' fill='none' stroke='%23ffffff' stroke-width='0.5' stroke-opacity='0.02'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 100% 150%, var(--color-theme-bg) 24%, #222731 25%, #222731 28%, var(--color-theme-bg) 29%, var(--color-theme-bg) 36%, #222731 37%, #222731 40%, var(--color-theme-bg) 41%),
+    radial-gradient(circle at 0% 150%, var(--color-theme-bg) 24%, #222731 25%, #222731 28%, var(--color-theme-bg) 29%, var(--color-theme-bg) 36%, #222731 37%, #222731 40%, var(--color-theme-bg) 41%),
+    radial-gradient(circle at 50% 100%, var(--color-theme-bg) 24%, #222731 25%, #222731 28%, var(--color-theme-bg) 29%, var(--color-theme-bg) 36%, #222731 37%, #222731 40%, var(--color-theme-bg) 41%),
+    radial-gradient(circle at 100% 50%, var(--color-theme-bg) 24%, #222731 25%, #222731 28%, var(--color-theme-bg) 29%, var(--color-theme-bg) 36%, #222731 37%, #222731 40%, var(--color-theme-bg) 41%),
+    radial-gradient(circle at 0% 50%, var(--color-theme-bg) 24%, #222731 25%, #222731 28%, var(--color-theme-bg) 29%, var(--color-theme-bg) 36%, #222731 37%, #222731 40%, var(--color-theme-bg) 41%);
+  background-size: 80px 80px, 50px 25px;
+  background-attachment: fixed;
+  color: var(--color-theme-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar in theme color */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-theme-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #2b323e;
+  border: 2px solid var(--color-theme-bg);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-theme-mustard);
+}
+
+/* Ink borders */
+.border-ink-thin {
+  border: 1px solid var(--color-theme-ink);
+}
+.border-ink-double {
+  border: 4px double var(--color-theme-ink);
+}
+.border-ink-dashed {
+  border: 1px dashed var(--color-theme-ink);
+}
+
+/* Japanese Stamp (Hanko) Styling */
+.hanko-stamp {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  text-transform: uppercase;
+  border: 2.5px solid var(--color-theme-terracotta);
+  color: var(--color-theme-white);
+  padding: 4px 8px;
+  display: inline-block;
+  transform: rotate(-3deg);
+  letter-spacing: 0.1em;
+  background-color: rgba(255, 51, 0, 0.7);
+  border-radius: 2px;
+  box-shadow: inset 0 0 3px rgba(249, 243, 242, 0.2);
+  transition: all 0.3s ease;
+}
+.hanko-stamp:hover {
+  transform: rotate(0deg) scale(1.05);
+  background-color: var(--color-theme-paper);
+  color: var(--color-theme-terracotta);
+}
+
+.hanko-stamp-green {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  text-transform: uppercase;
+  border: 2.5px solid rgb(7, 57, 21);
+  color:  rgb(7, 57, 21);
+  padding: 4px 8px;
+  display: inline-block;
+  transform: rotate(-3deg);
+  letter-spacing: 0.1em;
+  background-color: rgba(246, 235, 212, 0.7);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+.hanko-stamp-green:hover {
+  transform: rotate(0deg) scale(1.05);
+  background-color:  rgb(7, 57, 21);
+  color: var(--color-theme-paper);
+}
+
+/* Paper Sheet Layout styling with page outline borders */
+.paper-sheet {
+  background-color: var(--color-theme-paper);
+  border: 1px solid var(--color-theme-ink);
+  box-shadow: 8px 8px 0px var(--color-theme-ink);
+  position: relative;
+}
+/* Inner decorative red border line */
+.paper-sheet::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  border: 1px solid rgba(204, 91, 54, 0.15);
+  pointer-events: none;
+  border-radius: 4px;
+}
+
+.paper-sheet-light {
+  background-color: var(--color-theme-paper-light);
+  border: 1px solid var(--color-theme-ink);
+  box-shadow: 5px 5px 0px var(--color-theme-ink);
+  position: relative;
+}
+.paper-sheet-light::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  border: 1px dashed rgba(43, 40, 36, 0.15);
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+/* Printed halftone dot texture overlay */
+.halftone-bg {
+  background-image: radial-gradient(var(--color-theme-ink) 0.8px, transparent 0.8px);
+  background-size: 20px 20px;
+  opacity: 0.06;
+}
+
+.scrapbook-grid {
+  background-image: 
+    linear-gradient(to right, rgba(244, 237, 217, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 237, 217, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Page corners curling visual markers */
+.paper-curl-tr::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 16px 16px 0;
+  border-color: transparent transparent var(--color-theme-ink) transparent;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* Dark Washi Theme Overrides */
+.dark {
+  --color-theme-bg: #0e1116;
+  --color-theme-paper: #1c2027;
+  --color-theme-paper-light: #242933;
+  --color-theme-ink: #ede3cd;
+  --color-theme-ink-light: #a9a190;
+
+}
+
+/* Dark Mode Seigaiha Background Gradient Adjustments */
+.dark body {
+  background-image: 
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z M0 0 L40 40 L0 80 Z M80 0 L40 40 L80 80 Z' fill='none' stroke='%23ffffff' stroke-width='0.5' stroke-opacity='0.015'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 100% 150%, var(--color-theme-bg) 24%, #171c24 25%, #171c24 28%, var(--color-theme-bg) 29%, var(--color-theme-bg) 36%, #171c24 37%, #171c24 40%, var(--color-theme-bg) 41%),
+    radial-gradient(circle at 0% 150%, var(--color-theme-bg) 24%, #171c24 25%, #171c24 28%, var(--color-theme-bg) 29%, var(--color-theme-bg) 36%, #171c24 37%, #171c24 40%, var(--color-theme-bg) 41%),
+    radial-gradient(circle at 50% 100%, var(--color-theme-bg) 24%, #171c24 25%, #171c24 28%, var(--color-theme-bg) 29%, var(--color-theme-bg) 36%, #171c24 37%, #171c24 40%, var(--color-theme-bg) 41%),
+    radial-gradient(circle at 100% 50%, var(--color-theme-bg) 24%, #171c24 25%, #171c24 28%, var(--color-theme-bg) 29%, var(--color-theme-bg) 36%, #171c24 37%, #171c24 40%, var(--color-theme-bg) 41%),
+    radial-gradient(circle at 0% 50%, var(--color-theme-bg) 24%, #171c24 25%, #171c24 28%, var(--color-theme-bg) 29%, var(--color-theme-bg) 36%, #171c24 37%, #171c24 40%, var(--color-theme-bg) 41%);
+  background-size: 80px 80px, 50px 25px;
+}
+
+/* Background Falling Petals & Waves animation system */
+@keyframes floatPetal {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) translateX(120px) rotate(450deg);
+    opacity: 0;
+  }
+}
+
+@keyframes waveFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.015) rotate(0.5deg);
+  }
+}
+
+@keyframes branchSway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.2deg) translateY(-2px);
+  }
+}
+
+@keyframes branchSwayLeft {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-1.5deg) translateX(2px);
+  }
+}
+
+.animate-sakura {
+  animation: floatPetal linear infinite;
+}
+
+.animate-wave-slow {
+  animation: waveFloat 15s ease-in-out infinite;
+  transform-origin: bottom right;
+}
+
+.animate-branch-sway {
+  animation: branchSway 9s ease-in-out infinite;
+  transform-origin: bottom right;
+}
+
+.animate-branch-sway-left {
+  animation: branchSwayLeft 11s ease-in-out infinite;
+  transform-origin: top left;
+}
+
+/* Vertical brand writing styling */
+.vertical-writing {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
