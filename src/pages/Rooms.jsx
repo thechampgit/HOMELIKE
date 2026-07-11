@@ -5,41 +5,41 @@ import { Search, Check, ShieldAlert, Calendar, DollarSign, User, X } from 'lucid
 const initialRooms = [
   {
     id: 'room-1',
-    name: 'Cozy Single Suite',
+    name: ' Single Suite',
     type: 'Single',
     price: 450,
     occupancy: '1 Resident',
-    available: 3,
+    available: 7,
     total: 20,
-    image: '/cyber_single.png',
-    amenities: ['1 Gbps WiFi', 'Smart Lock', 'Climate Control', 'Ensuite Bath', 'Desk Console'],
-    desc: 'Perfect for builders requiring absolute focus. Features integrated workspace console, tatami-textured floors, and isolated network lines.',
+    image: '/cozy_single.jpg',
+    amenities: ['1 Gbps WiFi', 'Smart Lock', 'Temperature Control', 'Ensuite Bath', 'Desk Console'],
+    desc: 'Perfect for requiring absolute focus. Features integrated workspace console, Custom wooden cabinet, and isolated network lines.',
     accent: 'cyber-cyan',
     badge: 'MOST POPULAR',
   },
   {
     id: 'room-2',
-    name: 'Twin Dev Shared',
+    name: 'Twin Suite',
     type: 'Double',
     price: 320,
     occupancy: '2 Residents',
     available: 5,
     total: 40,
-    image: '/twin_shared.png',
-    amenities: ['Mesh WiFi', 'Smart Storage', 'Shared Balcony', 'Climate Control', 'Dual Workdesks'],
-    desc: 'Collaborative shared room equipped with dual modular desks, sliding shoji dividing screens, and individual storage hubs.',
+    image: '/twin_shared.jpg',
+    amenities: ['Mesh WiFi', 'Smart Storage', 'Shared Balcony', 'Temperature Control', 'Dual Workdesks'],
+    desc: 'Collaborative shared room equipped with dual modular desks, pinterest-inspired decor and individual storage hubs.',
     accent: 'cyber-emerald',
     badge: 'COHORT FAVORITE',
   },
   {
     id: 'room-3',
-    name: 'Executive Studio Penthouse',
+    name: 'Executive Penthouse',
     type: 'Executive',
     price: 750,
-    occupancy: '1-2 Residents',
-    available: 1,
-    total: 6,
-    image: '/exec_penthouse.png',
+    occupancy: '2-3 Residents',
+    available: 2,
+    total: 3,
+    image: '/exec_penthouse.jpg',
     amenities: ['10 Gbps Fiber', 'Biometric Lock', 'Private Kitchenette', 'Study Loft', 'Private Lounge'],
     desc: 'Premium large studio setup. Includes high-capacity network lines, dedicated study loft, integrated smart utilities, and panoramic windows.',
     accent: 'cyber-purple',
@@ -47,13 +47,13 @@ const initialRooms = [
   },
   {
     id: 'room-4',
-    name: 'Basic Focus Cabin',
+    name: 'Solitary Retreat',
     type: 'Single',
     price: 380,
     occupancy: '1 Resident',
     available: 0,
     total: 15,
-    image: '/cyber_single.png',
+    image: '/basic_focus.jpg',
     amenities: ['Gigabit WiFi', 'Smart Lock', 'Shared Bath', 'Climate Control'],
     desc: 'Compact, budget-friendly single cabin. Optimized for space, featuring a cozy fold-down desk and full system access.',
     accent: 'cyber-cyan',
@@ -62,14 +62,28 @@ const initialRooms = [
   {
     id: 'room-5',
     name: 'Quad Synergy Suite',
-    type: 'Double',
+    type: 'Quad',
     price: 260,
     occupancy: '4 Residents',
     available: 8,
-    total: 24,
-    image: '/twin_shared.png',
+    total: 20,
+    image: '/quad_synergy.jpg',
     amenities: ['Shared Mesh WiFi', 'Bunk Workspaces', 'Large Common Room', 'Ensuite Bath'],
     desc: 'Spacious four-resident cluster. Designed for cohort acceleration, providing individual workspace cubbies and shared lounge.',
+    accent: 'cyber-emerald',
+    badge: 'BEST VALUE',
+  },
+   {
+    id: 'room-6',
+    name: 'Open-Kitchen Suite',
+    type: 'Single',
+    price: 260,
+    occupancy: '1 Resident',
+    available: 8,
+    total: 15,
+    image: '/room_kitchen_synergy.jpg',
+    amenities: ['Shared Mesh WiFi', 'Smart Housing', 'Open kitchen', 'Balcony', 'Ensuite Bath'],
+    desc: 'Combines functionality with social living, creating a bright, connected environment and mood.',
     accent: 'cyber-emerald',
     badge: 'BEST VALUE',
   },
@@ -140,7 +154,7 @@ export default function Rooms() {
             </span>
           </div>
           <h1 className="text-4xl font-serif font-black text-theme-text-light leading-none">
-            Living Node <span className="text-theme-terracotta underline decoration-wavy decoration-2 underline-offset-4">Suites Registry</span>
+            Living <span className="text-theme-terracotta underline decoration-wavy decoration-2 underline-offset-4">Suites Registry</span>
           </h1>
           <p className="text-sm text-theme-mustard font-sans font-medium">
             Explore our curated selection of spaces. Each node integrates organic materials with modern fiber connectivity.
@@ -156,7 +170,7 @@ export default function Rooms() {
             <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-theme-ink-light" />
             <input
               type="text"
-              placeholder="Search catalog, tatami, WiFi..."
+              placeholder="Search catalog, type, WiFi..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-3 bg-theme-paper-light border border-theme-ink rounded text-xs text-theme-ink focus:outline-none focus:border-theme-terracotta font-mono placeholder-theme-ink-light/50"
@@ -169,7 +183,7 @@ export default function Rooms() {
             <div className="flex items-center space-x-2">
               <span className="text-theme-ink-light text-[10px] uppercase font-sans tracking-widest">Type:</span>
               <div className="flex bg-theme-paper-light border border-theme-ink rounded p-0.5">
-                {['All', 'Single', 'Double', 'Executive'].map((type) => (
+                {['All', 'Single', 'Double', 'Quad', 'Executive'].map((type) => (
                   <button
                     key={type}
                     onClick={() => setSelectedType(type)}
@@ -241,7 +255,7 @@ export default function Rooms() {
                 <div className="absolute inset-0 halftone-bg pointer-events-none" />
 
                 {/* Room Image */}
-                <div className="relative h-48 overflow-hidden bg-theme-paper-light border-b border-theme-ink relative z-10">
+                <div className="relative aspect-square overflow-hidden bg-theme-paper-light border-b border-theme-ink z-10">
                   <img
                     src={room.image}
                     alt={room.name}

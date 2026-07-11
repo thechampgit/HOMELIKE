@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
+  const [isTermsOpen, setIsTermsOpen] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -124,9 +127,9 @@ export default function Footer() {
       </div>
 
       {/* Decorative Stamp element - interactive rotation */}
-      <div className="absolute top-10 right-1/10 w-24 h-24 rounded border-4 border-dashed border-theme-terracotta/20 flex items-center justify-center -rotate-12 select-none transition-all duration-700 hover:rotate-6 hover:scale-105 hover:border-theme-terracotta/40 cursor-help z-10">
+      <div className="absolute top-10 right-20 w-24 h-24 rounded border-4 border-dashed border-theme-terracotta/20 flex items-center justify-center -rotate-12 select-none transition-all duration-700 hover:rotate-6 hover:scale-105 hover:border-theme-terracotta/40 cursor-help z-10">
         <span className="font-serif font-black text-xs text-theme-terracotta/20 tracking-widest text-center">
-          JAPAN<br />EDITION
+          INDIA<br />EDITION
         </span>
       </div>
 
@@ -158,7 +161,7 @@ export default function Footer() {
                 href="#"
                 className="relative pb-0.5 hover:text-theme-terracotta transition-colors after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-theme-terracotta hover:after:w-full after:transition-all after:duration-300"
               >
-                GITHUB
+                FACEBOOK
               </a>
               <span className="text-theme-ink-light/40">/</span>
               <a
@@ -205,37 +208,37 @@ export default function Footer() {
             </h3>
             <ul className="space-y-3 text-xs text-theme-ink-light font-sans font-medium">
               <li>
-                <a
-                  href="#"
+                <Link
+                  to="/handbook"
                   className="group relative pb-0.5 hover:text-theme-terracotta transition-colors flex items-center justify-between font-serif font-bold after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-theme-terracotta hover:after:w-full after:transition-all after:duration-300"
                 >
                   <span>Resident Handbook</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-theme-ink/10 group-hover:bg-theme-terracotta group-hover:text-theme-paper text-theme-ink font-mono font-normal transition-colors">PDF</span>
-                </a>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-theme-ink/10 group-hover:bg-theme-terracotta group-hover:text-theme-paper text-theme-ink font-mono font-normal transition-colors">READ</span>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#"
+                <Link
+                  to="/kitchen"
                   className="relative pb-0.5 hover:text-theme-terracotta transition-colors block after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-theme-terracotta hover:after:w-full after:transition-all after:duration-300 w-fit font-serif font-bold"
                 >
                   Shared Kitchen Guide
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#"
+                <Link
+                  to="/quiet-hours"
                   className="relative pb-0.5 hover:text-theme-terracotta transition-colors block after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-theme-terracotta hover:after:w-full after:transition-all after:duration-300 w-fit font-serif font-bold"
                 >
                   Quiet Hours Policy
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#"
+                <Link
+                  to="/safety"
                   className="relative pb-0.5 hover:text-theme-terracotta transition-colors block after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-theme-terracotta hover:after:w-full after:transition-all after:duration-300 w-fit font-serif font-bold"
                 >
                   Safety Protocols
-                </a>
+                </Link>
               </li>
               <li className="pt-2">
                 <span className="hanko-stamp-green text-[10px] tracking-widest py-1 px-2 rotate-0 inline-block transition-all duration-300 hover:-rotate-3 hover:scale-105 cursor-pointer">
@@ -283,17 +286,25 @@ export default function Footer() {
         {/* Footer Bottom */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[10px] text-theme-ink-light font-serif font-bold">
           <p>
-            &copy; {new Date().getFullYear()} HOMELIKE INC. TOKYO CLUSTER. ALL RIGHTS RESERVED.
+            &copy; {new Date().getFullYear()} HOMELIKE INC. INDIA CLUSTER. ALL RIGHTS RESERVED.
           </p>
           <div className="flex space-x-6">
             <a
               href="#"
+              onClick={(e) => {
+                e.preventDefault();
+                setIsPrivacyOpen(true);
+              }}
               className="relative pb-0.5 hover:text-theme-terracotta transition-colors after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-theme-terracotta hover:after:w-full after:transition-all after:duration-300"
             >
               PRIVACY POLICY
             </a>
             <a
               href="#"
+              onClick={(e) => {
+                e.preventDefault();
+                setIsTermsOpen(true);
+              }}
               className="relative pb-0.5 hover:text-theme-terracotta transition-colors after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-theme-terracotta hover:after:w-full after:transition-all after:duration-300"
             >
               TERMS OF USE
@@ -307,6 +318,393 @@ export default function Footer() {
           </div>
         </div>
       </div>
+
+      <AnimatePresence>
+        {isPrivacyOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 15 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 15 }}
+              transition={{ duration: 0.3, ease: 'easeOut' }}
+              className="relative w-full max-w-3xl max-h-[85vh] bg-theme-paper border-2 border-theme-ink rounded-xl shadow-[6px_6px_0px_var(--color-theme-ink)] flex flex-col overflow-hidden text-left"
+            >
+              {/* Halftone print pattern overlay */}
+              <div className="absolute inset-0 halftone-bg pointer-events-none" />
+
+              {/* Modal Header */}
+              <div className="relative z-10 px-6 py-4 bg-theme-paper-light border-b border-theme-ink flex justify-between items-center shrink-0">
+                <div className="flex items-center space-x-3">
+                  <span className="hanko-stamp text-[10px] py-0.5 px-2 rotate-2 bg-theme-sage/10 text-theme-sage border-theme-sage shrink-0">
+                    SECURED PROTOCOL
+                  </span>
+                  <h2 className="font-serif text-lg font-black text-theme-ink leading-none">
+                    PRIVACY POLICY
+                  </h2>
+                </div>
+                <button
+                  onClick={() => setIsPrivacyOpen(false)}
+                  className="p-1 rounded-full border border-theme-ink bg-theme-terracotta hover:bg-theme-sage hover:text-theme-paper transition-all duration-200 hover:rotate-90 shadow-[1px_1px_0px_var(--color-theme-ink)] hover:shadow-none cursor-pointer"
+                  aria-label="Close modal"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Modal Content */}
+              <div className="relative z-10 p-6 overflow-y-auto font-sans text-xs text-theme-ink-light space-y-4 scrollbar-thin scrollbar-thumb-theme-ink scrollbar-track-transparent">
+                <div className="border-b border-theme-ink/10 pb-4 mb-4 font-mono text-[12px] text-theme-sage">
+                  <span>EFFECTIVE DATE: JULY 10, 2026</span>
+                </div>
+                
+                <p className="leading-relaxed">
+                  Welcome to <strong>HOMELIKE</strong>. We value your privacy and are committed to protecting the personal information you share with us. This Privacy Policy explains how we collect, use, store, and safeguard your information when you use our website, mobile application, or hostel services.
+                </p>
+
+                <div className="space-y-4">
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">1. Information We Collect</h3>
+                    <p className="leading-relaxed">We may collect the following information when you use our services:</p>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-theme-paper-light/50 border border-theme-ink/20 p-3 rounded font-serif text-[10px] leading-relaxed">
+                      <div>
+                        <strong className="text-theme-violet uppercase block mb-1">Personal Information</strong>
+                        <ul className="list-disc pl-4 space-y-0.5">
+                          <li>Full Name</li>
+                          <li>Email Address</li>
+                          <li>Phone Number</li>
+                          <li>Date of Birth</li>
+                          <li>Government-issued ID (for verification)</li>
+                          <li>Emergency Contact Information</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <strong className="text-theme-violet uppercase block mb-1">Booking Information</strong>
+                        <ul className="list-disc pl-4 space-y-0.5">
+                          <li>Room Preferences</li>
+                          <li>Check-in and Check-out Dates</li>
+                          <li>Payment Details</li>
+                          <li>Booking History</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <strong className="text-theme-violet uppercase block mb-1">Usage Information</strong>
+                        <ul className="list-disc pl-4 space-y-0.5">
+                          <li>Device Information</li>
+                          <li>IP Address</li>
+                          <li>Browser Type</li>
+                          <li>App Usage Analytics</li>
+                          <li>Cookies and Similar Technologies</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">2. How We Use Your Information</h3>
+                    <p className="leading-relaxed">We use your information to:</p>
+                    <ul className="list-disc pl-5 space-y-1 leading-relaxed">
+                      <li>Process hostel bookings</li>
+                      <li>Verify resident identity</li>
+                      <li>Manage reservations</li>
+                      <li>Provide customer support</li>
+                      <li>Send booking confirmations and updates</li>
+                      <li>Improve our website and services</li>
+                      <li>Maintain hostel security</li>
+                      <li>Comply with legal obligations</li>
+                    </ul>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">3. Information Sharing</h3>
+                    <p className="leading-relaxed">We do not sell your personal information.</p>
+                    <p className="leading-relaxed">Your information may only be shared with:</p>
+                    <ul className="list-disc pl-5 space-y-1 leading-relaxed">
+                      <li>Payment service providers</li>
+                      <li>Government authorities when required by law</li>
+                      <li>Authorized staff responsible for hostel operations</li>
+                      <li>Technology partners that help operate our platform</li>
+                    </ul>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">4. Data Security</h3>
+                    <p className="leading-relaxed">We implement industry-standard security measures to protect your information, including:</p>
+                    <ul className="list-disc pl-5 space-y-1 leading-relaxed">
+                      <li>Secure servers</li>
+                      <li>Encrypted data transmission</li>
+                      <li>Restricted staff access</li>
+                      <li>Regular security monitoring</li>
+                    </ul>
+                    <p className="italic text-[10px] text-theme-ink-light/80 mt-1">
+                      While we strive to protect your data, no online system can guarantee absolute security.
+                    </p>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">5. Cookies</h3>
+                    <p className="leading-relaxed">Our website may use cookies to:</p>
+                    <ul className="list-disc pl-5 space-y-1 leading-relaxed">
+                      <li>Remember your preferences</li>
+                      <li>Improve website performance</li>
+                      <li>Analyze visitor traffic</li>
+                      <li>Enhance your browsing experience</li>
+                    </ul>
+                    <p className="leading-relaxed">You can disable cookies through your browser settings if you prefer.</p>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">6. Your Rights</h3>
+                    <p className="leading-relaxed">You may have the right to:</p>
+                    <ul className="list-disc pl-5 space-y-1 leading-relaxed">
+                      <li>Access your personal information</li>
+                      <li>Request corrections</li>
+                      <li>Request deletion of your data</li>
+                      <li>Withdraw consent where applicable</li>
+                      <li>Opt out of promotional communications</li>
+                    </ul>
+                    <p className="leading-relaxed">Requests can be made by contacting us using the details below.</p>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">7. Data Retention</h3>
+                    <p className="leading-relaxed">We retain your personal information only for as long as necessary to:</p>
+                    <ul className="list-disc pl-5 space-y-1 leading-relaxed">
+                      <li>Provide our services</li>
+                      <li>Maintain booking records</li>
+                      <li>Meet legal and regulatory requirements</li>
+                      <li>Resolve disputes</li>
+                    </ul>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">8. Third-Party Services</h3>
+                    <p className="leading-relaxed">
+                      Our website may contain links to third-party websites or integrate services such as online payment gateways, maps and location services, or social media platforms. We are not responsible for the privacy practices of these third-party services.
+                    </p>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">9. Children's Privacy</h3>
+                    <p className="leading-relaxed">
+                      Our services are intended for individuals who are legally eligible to book accommodation. We do not knowingly collect personal information from children without appropriate consent.
+                    </p>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">10. Changes to This Privacy Policy</h3>
+                    <p className="leading-relaxed">
+                      We may update this Privacy Policy periodically. Any changes will be posted on this page with an updated effective date.
+                    </p>
+                  </section>
+
+                  <section className="space-y-2 border-t border-theme-ink/20 pt-4 font-serif text-[11px] leading-relaxed">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink uppercase tracking-wider">11. Contact Us</h3>
+                    <p className="leading-relaxed">If you have any questions regarding this Privacy Policy, please contact us.</p>
+                    <div className="mt-2 bg-theme-paper-light border border-theme-ink/35 p-3 rounded space-y-0.5 text-theme-ink">
+                      <strong className="text-theme-terracotta uppercase block text-[10px] mb-1">HOMELIKE Hostel Operations</strong>
+                      <p><span className="text-theme-ink-light">Email:</span> support@homelike.com</p>
+                      <p><span className="text-theme-ink-light">Phone:</span> +91 93418554493</p>
+                      <p><span className="text-theme-ink-light">Address:</span> Royal Enclave, Near Main Bazaar, Bengaluru, India - 888889</p>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {isTermsOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 15 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 15 }}
+              transition={{ duration: 0.3, ease: 'easeOut' }}
+              className="relative w-full max-w-3xl max-h-[85vh] bg-theme-paper border-2 border-theme-ink rounded-xl shadow-[6px_6px_0px_var(--color-theme-ink)] flex flex-col overflow-hidden text-left"
+            >
+              {/* Halftone print pattern overlay */}
+              <div className="absolute inset-0 halftone-bg pointer-events-none" />
+
+              {/* Modal Header */}
+              <div className="relative z-10 px-6 py-4 bg-theme-paper-light border-b border-theme-ink flex justify-between items-center shrink-0">
+                <div className="flex items-center space-x-3">
+                  <span className="hanko-stamp text-[10px] py-0.5 px-2 rotate-2 bg-theme-sage/10 text-theme-sage border-theme-sage shrink-0">
+                    SECURED PROTOCOL
+                  </span>
+                  <h2 className="font-serif text-lg font-black text-theme-ink leading-none">
+                    TERMS OF USE
+                  </h2>
+                </div>
+                <button
+                  onClick={() => setIsTermsOpen(false)}
+                  className="p-1 rounded-full border border-theme-ink bg-theme-terracotta hover:bg-theme-sage hover:text-theme-paper transition-all duration-200 hover:rotate-90 shadow-[1px_1px_0px_var(--color-theme-ink)] hover:shadow-none cursor-pointer"
+                  aria-label="Close modal"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Modal Content */}
+              <div className="relative z-10 p-6 overflow-y-auto font-sans text-xs text-theme-ink-light space-y-4 scrollbar-thin scrollbar-thumb-theme-ink scrollbar-track-transparent">
+                <div className="border-b border-theme-ink/10 pb-4 mb-4 font-mono text-[12px] text-theme-sage">
+                  <span>EFFECTIVE DATE: JULY 10, 2026</span>
+                </div>
+                
+                <p className="leading-relaxed">
+                  Welcome to <strong>HOMELIKE</strong>. By accessing or using our website, mobile application, or hostel services, you agree to comply with these Terms of Use. Please read them carefully before using our services.
+                </p>
+
+                <div className="space-y-4">
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">1. Acceptance of Terms</h3>
+                    <p className="leading-relaxed">
+                      By accessing or using HOMELIKE's services, you confirm that you have read, understood, and agreed to these Terms of Use. If you do not agree, please refrain from using our services.
+                    </p>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">2. Eligibility</h3>
+                    <p className="leading-relaxed">To use our services, you must:</p>
+                    <ul className="list-disc pl-5 space-y-1 leading-relaxed">
+                      <li>Be at least 18 years of age or have the consent of a parent or legal guardian.</li>
+                      <li>Provide accurate and complete information during registration or booking.</li>
+                      <li>Comply with all applicable laws and hostel regulations.</li>
+                    </ul>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">3. Bookings and Reservations</h3>
+                    <ul className="list-disc pl-5 space-y-1 leading-relaxed">
+                      <li>All bookings are subject to room availability.</li>
+                      <li>Booking confirmations are issued only after successful payment or confirmation, where applicable.</li>
+                      <li>Guests are responsible for providing accurate booking information.</li>
+                      <li>HOMELIKE reserves the right to refuse or cancel bookings in exceptional circumstances.</li>
+                    </ul>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">4. Payments</h3>
+                    <ul className="list-disc pl-5 space-y-1 leading-relaxed">
+                      <li>All fees must be paid using the approved payment methods available on the platform.</li>
+                      <li>Prices are subject to change without prior notice.</li>
+                      <li>Refunds and cancellations are governed by the applicable cancellation policy.</li>
+                    </ul>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">5. Resident Responsibilities</h3>
+                    <p className="leading-relaxed">Residents agree to:</p>
+                    <ul className="list-disc pl-5 space-y-1 leading-relaxed">
+                      <li>Respect hostel staff, fellow residents, and visitors.</li>
+                      <li>Maintain cleanliness in private and shared spaces.</li>
+                      <li>Avoid damaging hostel property.</li>
+                      <li>Follow safety guidelines and hostel rules.</li>
+                      <li>Use hostel facilities responsibly.</li>
+                    </ul>
+                    <p className="italic text-[10px] text-theme-ink-light/80 mt-1">
+                      Any intentional damage to hostel property may result in additional charges.
+                    </p>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">6. Prohibited Activities</h3>
+                    <p className="leading-relaxed">Users must not:</p>
+                    <ul className="list-disc pl-5 space-y-1 leading-relaxed">
+                      <li>Engage in illegal or fraudulent activities.</li>
+                      <li>Disturb other residents through disruptive behavior.</li>
+                      <li>Misuse hostel facilities or equipment.</li>
+                      <li>Upload harmful software, viruses, or malicious content to our platform.</li>
+                      <li>Attempt unauthorized access to our systems or accounts.</li>
+                    </ul>
+                    <p className="italic text-[10px] text-theme-ink-light/80 mt-1">
+                      Violation of these rules may result in suspension or termination of services.
+                    </p>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">7. Intellectual Property</h3>
+                    <p className="leading-relaxed">
+                      All content on the HOMELIKE website and application, including text, images, logos, graphics, and software, is the property of HOMELIKE or its licensors and is protected by applicable intellectual property laws.
+                    </p>
+                    <p className="leading-relaxed">
+                      You may not copy, reproduce, distribute, or modify any content without prior written permission.
+                    </p>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">8. Limitation of Liability</h3>
+                    <p className="leading-relaxed">While we strive to provide reliable services, HOMELIKE shall not be liable for:</p>
+                    <ul className="list-disc pl-5 space-y-1 leading-relaxed">
+                      <li>Temporary service interruptions.</li>
+                      <li>Loss of personal belongings.</li>
+                      <li>Delays caused by circumstances beyond our control.</li>
+                      <li>Indirect, incidental, or consequential damages arising from the use of our services.</li>
+                    </ul>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">9. Privacy</h3>
+                    <p className="leading-relaxed">
+                      Your use of our services is also governed by our Privacy Policy, which explains how we collect, use, and protect your personal information.
+                    </p>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">10. Account Security</h3>
+                    <p className="leading-relaxed">If you create an account, you are responsible for:</p>
+                    <ul className="list-disc pl-5 space-y-1 leading-relaxed">
+                      <li>Maintaining the confidentiality of your login credentials.</li>
+                      <li>All activities conducted under your account.</li>
+                      <li>Notifying us immediately of any unauthorized access or security concerns.</li>
+                    </ul>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">11. Service Availability</h3>
+                    <p className="leading-relaxed">
+                      We reserve the right to modify, suspend, or discontinue any part of our website, application, or services at any time without prior notice.
+                    </p>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">12. Termination</h3>
+                    <p className="leading-relaxed">
+                      HOMELIKE reserves the right to suspend or terminate access to its services if a user violates these Terms of Use, applicable laws, or hostel policies.
+                    </p>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">13. Changes to These Terms</h3>
+                    <p className="leading-relaxed">
+                      We may update these Terms of Use from time to time. Any changes will become effective upon publication on our website or application. Continued use of our services constitutes acceptance of the updated terms.
+                    </p>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink">14. Governing Law</h3>
+                    <p className="leading-relaxed">
+                      These Terms of Use shall be governed by and interpreted in accordance with the laws of India, without regard to conflict of law principles.
+                    </p>
+                  </section>
+
+                  <section className="space-y-2 border-t border-theme-ink/20 pt-4 font-serif text-[11px] leading-relaxed">
+                    <h3 className="font-serif text-sm font-bold text-theme-ink uppercase tracking-wider">15. Contact Us</h3>
+                    <p className="leading-relaxed">If you have any questions regarding these Terms of Use, please contact us.</p>
+                    <div className="mt-2 bg-theme-paper-light border border-theme-ink/35 p-3 rounded space-y-0.5 text-theme-ink">
+                      <strong className="text-theme-violet uppercase block text-[10px] mb-1">HOMELIKE Hostel Operations</strong>
+                      <p><span className="text-theme-ink-light">Email:</span> support@homelike.com</p>
+                      <p><span className="text-theme-ink-light">Phone:</span> +91 93418554493</p>
+                      <p><span className="text-theme-ink-light">Address:</span> Royal Enclave, Near Main Bazaar, Bengaluru, India - 888889</p>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </footer>
   );
 }

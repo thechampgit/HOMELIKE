@@ -19,6 +19,7 @@ export default function Login() {
       setTimeout(() => {
         setIsSubmitting(false);
         setIsSuccess(true);
+        localStorage.setItem('isAuthenticated', 'true');
         setTimeout(() => {
           if (activeTab === 'admin') {
             navigate('/admin');
@@ -34,6 +35,7 @@ export default function Login() {
     setIsSuccess(false);
     setEmail('');
     setPassword('');
+    localStorage.removeItem('isAuthenticated');
   };
 
   return (
@@ -125,9 +127,7 @@ export default function Login() {
                       onChange={(e) => setCluster(e.target.value)}
                       className="w-full px-4 py-2.5 bg-theme-paper-light border border-theme-ink rounded text-xs text-theme-ink-light focus:outline-none focus:border-theme-terracotta font-serif font-bold"
                     >
-                      <option>Kyoto Shinjuku Node (Cluster Alpha)</option>
-                      <option>Kyoto Higashiyama Node (Cluster Beta)</option>
-                      <option>Kyoto Kamigyo Node (Cluster Gamma)</option>
+                      <option>Bengaluru Node </option>
                     </select>
                   </div>
                 )}
@@ -222,8 +222,8 @@ export default function Login() {
         </div>
 
         {/* Security Warning Notice */}
-        <div className="mt-6 flex items-start space-x-2 p-3 bg-theme-paper/40 border border-theme-ink text-[10px] font-serif font-bold text-theme-ink-light rounded text-left shadow-[2px_2px_0px_var(--color-theme-ink)]">
-          <ShieldAlert className="w-4 h-4 shrink-0 text-theme-terracotta mt-0.5" />
+        <div className="mt-6 flex items-start space-x-2 p-3 bg-theme-paper/40 border border-theme-terracotta text-[10px] font-serif font-bold text-theme-white-light rounded text-left shadow-[2px_2px_0px_var(--color-theme-terracotta)]">
+          <ShieldAlert className="w-4 h-4 shrink-0 text-theme-white mt-0.5" />
           <span>
             Authorized access only. All guest registry handshakes, credentials syncs, and client nodes are recorded under local security protocol HH-1982.
           </span>

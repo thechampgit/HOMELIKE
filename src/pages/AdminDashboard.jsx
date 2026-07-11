@@ -9,11 +9,13 @@ import {
 import { useToast } from '../context/ToastContext';
 import Skeleton from '../components/ui/Skeleton';
 import EmptyState from '../components/ui/EmptyState';
+import ConfirmModal from '../components/ConfirmModal';
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
   const { showToast } = useToast();
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [isLogoutConfirmOpen, setIsLogoutConfirmOpen] = useState(false);
   const [tabLoading, setTabLoading] = useState(false);
 
   // Stats States
@@ -174,7 +176,13 @@ export default function AdminDashboard() {
     setTimeout(() => setSettingsSaved(false), 3000);
   };
 
-  const handleLogout = () => {
+  const handleLogoutClick = () => {
+    setIsLogoutConfirmOpen(true);
+  };
+
+  const handleConfirmLogout = () => {
+    setIsLogoutConfirmOpen(false);
+    localStorage.removeItem('isAuthenticated');
     navigate('/login');
   };
 
@@ -234,7 +242,7 @@ export default function AdminDashboard() {
             {/* Logout */}
             <li className="pt-4 border-t border-theme-ink/20 mt-4">
               <button
-                onClick={handleLogout}
+                onClick={handleLogoutClick}
                 className="w-full flex items-center px-3 py-2.5 rounded border border-transparent text-theme-ink-light dark:text-[#ede3cd]/70 hover:text-theme-terracotta hover:bg-theme-terracotta/5 font-serif font-bold cursor-pointer"
               >
                 <LogOut className="w-4 h-4 mr-2 text-theme-terracotta" />
@@ -829,6 +837,12 @@ export default function AdminDashboard() {
 
         </div>
       </div>
+
+      <ConfirmModal
+        isOpen={isLogoutConfirmOpen}
+        onClose={() => setIsLogoutConfirmOpen(false)}
+        onConfirm={handleConfirmLogout}
+      />
     </div>
   );
 }

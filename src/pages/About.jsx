@@ -42,42 +42,42 @@ export default function About() {
 
   const milestones = [
     {
-      year: '2024',
-      title: 'Node Alpha Launch',
-      desc: 'Pioneered our first 50-capsule prototype cluster in Tokyo, proving quiet layouts increase researcher focus by 40%.',
+      year: '2009',
+      title: 'Bengaluru Node Launch',
+      desc: 'Opened our first node, offering a peaceful and comfortable stay that helps residents relax, study, and feel at home.',
     },
     {
-      year: '2025',
-      title: 'Kyoto Heritage Node',
-      desc: 'Scaled to a historical tea-district warehouse. Restored original timber framing while integrating high-speed connectivity.',
+      year: '2017',
+      title: 'Indore Heritage Node',
+      desc: 'Blending heritage with modern amenities to create a unique and comfortable living experience.',
     },
     {
       year: '2026',
-      title: 'Guidebook OS Integration',
-      desc: 'Unified residency booking, key sync, and local community notice boards under a single print-inspired guest ledger app.',
+      title: 'Hyderabad Node Launch',
+      desc: 'A peaceful retreat where traditional Indian architecture design meets modern and comfortable living.',
     },
   ];
 
   const team = [
     {
-      name: 'Dr. Evelyn Vance',
-      role: 'Founding Architect',
-      bio: 'Ex-industrial space designer. Reimagines traditional timber framing for modular micro-housing.',
-      initials: 'EV',
+      name: 'Dr. Vaishali Bhat',
+      role: 'Founder and Owner',
+      bio: 'Driven by a vision to make quality accommodation affordable, secure, and inspiring.',
+      initials: 'VB',
       stampStyle: 'border-theme-terracotta text-theme-terracotta bg-theme-terracotta/5',
     },
     {
-      name: 'Marcus Chen',
-      role: 'Residency Director',
-      bio: 'Pioneered co-living community models in Tokyo, specialized in student cohort logistics.',
-      initials: 'MC',
+      name: 'Chirag Sharma',
+      role: 'Manager',
+      bio: 'Ensuring every resident enjoys a safe, comfortable, and well-managed living experience.',
+      initials: 'CS',
       stampStyle: 'border-theme-sage text-theme-sage bg-theme-sage/5',
     },
     {
-      name: 'Aria Sterling',
-      role: 'Operations Desk Lead',
-      bio: 'Coordinates security protocols, offline-first digital ledgers, and site logistics.',
-      initials: 'AS',
+      name: 'Karan Batra',
+      role: 'Reception Desk Lead',
+      bio: 'The first point of contact, ensuring every interaction is friendly, efficient, and professional.',
+      initials: 'KB',
       stampStyle: 'border-theme-mustard text-theme-mustard bg-theme-mustard/5',
     },
   ];
@@ -154,7 +154,7 @@ export default function About() {
                 <img src="/daruma_pattern.png" alt="Daruma pattern decoration" className="w-full h-full object-cover scale-110" />
               </div>
               <div className="text-left font-serif text-[10px] font-bold text-theme-ink-light leading-snug">
-                <span className="text-theme-terracotta block font-black uppercase text-[9px] tracking-wider mb-0.5">RESIDENT FOCUS LEDGER</span>
+                <span className="text-theme-terracotta block font-black uppercase text-[10px] tracking-wider mb-0.5">RESIDENT FOCUS LEDGER</span>
                 “Fall seven times, stand up eight.” Keep pushing and building.
               </div>
             </div>

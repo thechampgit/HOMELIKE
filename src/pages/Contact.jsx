@@ -69,10 +69,10 @@ export default function Contact() {
             </span>
           </div>
           <h1 className="text-4xl font-serif font-black text-theme-text-light leading-none">
-            Post To The <span className="text-theme-terracotta underline decoration-wavy decoration-2 underline-offset-4">Operations Desk</span>
+            Post To The <span className="text-theme-terracotta underline decoration-wavy decoration-2 underline-offset-4"> Reception Desk</span>
           </h1>
           <p className="text-sm text-theme-mustard font-sans font-medium">
-            Have structural lease queries or wish to take a tour?  Dispatch an inquiry directly into our operational desk logs.
+            Have structural lease queries or wish to take a tour?  Dispatch an inquiry directly into our Receptional Desk logs.
           </p>
         </div>
 
@@ -94,12 +94,12 @@ export default function Contact() {
                 {[
                   {
                     title: 'Find Us',
-                    desc: 'Royal Enclave, Near Main Bazaar, New Delhi, India - 888889',
+                    desc: 'Royal Enclave, Near Main Bazaar, Bengaluru, India - 888889',
                     Icon: MapPin,
                   },
                   {
                     title: 'Desk Helpline Dial',
-                    desc: '+91 93418554494',
+                    desc: '+91 93418554493',
                     Icon: Phone,
                   },
                   {
@@ -133,9 +133,9 @@ export default function Contact() {
             <div className="hanko-stamp-green text-[10px] tracking-widest p-3 flex flex-col rotate-0 items-start space-y-1 relative">
               <span className="font-serif font-black flex items-center">
                 <Check className="w-4.5 h-4.5 mr-1" />
-                OPERATIONS DESK ACTIVE
+                RECEPTION DESK ACTIVE
               </span>
-              <p className="text-[9px] leading-relaxed font-sans font-medium text-theme-sage">
+              <p className="text-[10px] leading-relaxed font-sans font-medium text-theme-BLACK">
                 Inquiries are verified by active administrators under 12 hours.
               </p>
             </div>

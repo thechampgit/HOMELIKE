@@ -47,7 +47,7 @@ export default function Home() {
       {/* Main Booklet Hero */}
       <section className="max-w-6xl mx-auto mt-8 relative">
         {/* Shadow layer to simulate booklet depth */}
-        <div className="absolute inset-0 bg-[#161a22] rounded-xl transform translate-x-3 translate-y-3 border border-theme-ink/30 -z-10" />
+        <div className="absolute inset-0 bg-theme-shadow rounded-xl transform translate-x-3 translate-y-3 border border-theme-ink/30 -z-10" />
 
         {/* Paper Sheet wrapper */}
         <div className="paper-sheet rounded-xl p-8 sm:p-12 text-left relative overflow-hidden">
@@ -79,7 +79,7 @@ export default function Home() {
                   variants={itemVariants} 
                   className="text-sm text-theme-ink-light leading-relaxed font-sans font-medium"
                 >
-                  HOMELIKE blends minimalist Japanese aesthetics with modern co-housing. Uncover a quiet, inspiring space configured for deep studies, collaborative building, and calm rest.
+                HOMELIKE creates a harmonious balance of comfort, community, and contemporary living, making every stay feel welcoming and effortless. Uncover a quiet, inspiring space configured for deep studies, collaborative building, and calm rest.
                 </motion.p>
               </div>
 
@@ -134,18 +134,18 @@ export default function Home() {
                 <div className="absolute inset-0 halftone-bg pointer-events-none" />
                 <div className="border border-theme-ink rounded overflow-hidden h-48 bg-theme-paper relative">
                   <img 
-                    src="/temple_illustration.png" 
-                    alt="Shinto Torii Shrine woodblock artwork" 
+                    src="/tea_ceremony.jpg" 
+                    alt="Tea ceremony setup" 
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute bottom-2 right-2 hanko-stamp text-[8px] py-0.5 px-1 rotate-12">
-                    京都第一
+                   茶室
                   </div>
                 </div>
                 <div className="mt-3 flex justify-between items-center text-[9px] font-serif font-bold text-theme-ink-light">
                   <span className="flex items-center">
                     <Compass className="w-3 h-3 mr-1 text-theme-terracotta" />
-                    Heritage Node
+                    TEA LOUNGE
                   </span>
                   <span className="hanko-stamp-green text-[7px] py-0.5 px-1.5 rotate-0">
                     EXTERIOR
@@ -158,18 +158,18 @@ export default function Home() {
                 <div className="absolute inset-0 halftone-bg pointer-events-none" />
                 <div className="border border-theme-ink rounded overflow-hidden h-44 bg-theme-paper relative">
                   <img 
-                    src="/hanging_decor.jpg" 
+                    src="/cozy_lounge.jpg" 
                     alt="Cozy student study lounges" 
-                    className="w-full h-full object-cover mix-blend-multiply"
+                    className="w-full h-full object-cover"
                   />
                   <div className="absolute bottom-2 right-2 hanko-stamp text-[8px] py-0.5 px-1 rotate-6 bg-theme-terracotta/95">
-                    茶室
+                    印度第一
                   </div>
                 </div>
                 <div className="mt-3 flex justify-between items-center text-[9px] font-serif font-bold text-theme-ink-light">
                   <span className="flex items-center">
                     <BookOpen className="w-3 h-3 mr-1 text-theme-sage" />
-                    Study Lounges
+                    COMFORT HAVEN
                   </span>
                   <span className="hanko-stamp-green text-[7px] py-0.5 px-1.5 rotate-0 bg-theme-sage/10 text-theme-sage border-theme-sage">
                     INTERIOR
@@ -227,8 +227,8 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {[
             {
-              title: 'Wabi-Sabi Minimalism',
-              desc: 'We replace visual noise with clean wooden frameworks, sliding paper screens, and quiet rooms. A calm setting designed to boost cognitive focus.',
+              title: 'Comfort meets Style',
+              desc: 'Our rooms blend contemporary design with cozy aesthetics, featuring warm ambient lighting & elegant furnishings crafted to support restful nights, productive days, and a truly home-like living experience.',
               icon: Compass,
               color: 'text-theme-terracotta',
             },
@@ -276,7 +276,7 @@ export default function Home() {
 
       {/* CTA Booklet Banner */}
       <section className="max-w-4xl mx-auto py-16 relative">
-        <div className="absolute inset-0 bg-[#161a22] rounded-xl transform translate-x-2 translate-y-2 border border-theme-ink/30 -z-10" />
+        <div className="absolute inset-0 bg-theme-shadow rounded-xl transform translate-x-2 translate-y-2 border border-theme-ink/30 -z-10" />
         <div className="paper-sheet rounded-xl p-8 sm:p-12 text-center relative overflow-hidden">
           <div className="absolute inset-0 halftone-bg pointer-events-none" />
           

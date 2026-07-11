@@ -1,13 +1,32 @@
 import React, { useState, useEffect } from 'react';
-import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
+import { Menu, X, User } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ThemeToggle from './ThemeToggle';
+import ConfirmModal from './ConfirmModal';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isLogoutConfirmOpen, setIsLogoutConfirmOpen] = useState(false);
+
+  useEffect(() => {
+    setIsAuthenticated(localStorage.getItem('isAuthenticated') === 'true');
+  }, [location]);
+
+  const handleLogoutClick = () => {
+    setIsLogoutConfirmOpen(true);
+  };
+
+  const handleConfirmLogout = () => {
+    setIsLogoutConfirmOpen(false);
+    localStorage.removeItem('isAuthenticated');
+    setIsAuthenticated(false);
+    navigate('/');
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -64,7 +83,7 @@ export default function Navbar() {
                   className={({ isActive }) =>
                     `relative px-3 py-2 text-xs font-bold uppercase tracking-widest font-serif transition-colors duration-200 ${
                       isActive
-                        ? 'text-theme-terracotta'
+                        ? 'text-theme-text-light'
                         : 'text-theme-mustard/90 hover:text-theme-text-light'
                     }`
                   }
@@ -83,21 +102,42 @@ export default function Navbar() {
                   )}
                 </NavLink>
               ))}
+              <div className="pl-3 border-l border-theme-ink/20">
+                <ThemeToggle />
+              </div>
             </div>
 
             {/* Hanko Stamp Login Button */}
             <div className="hidden md:flex items-center space-x-3">
-              <ThemeToggle />
-              <Link
-                to="/login"
-                className="hanko-stamp text-xs tracking-widest hover:bg-theme-terracotta hover:text-theme-paper transition-all duration-300"
-              >
-                SIGN UP
-              </Link>
+              {isAuthenticated && (
+                <Link
+                  to="/dashboard"
+                  title="Resident Dashboard"
+                  className="w-9 h-9 rounded-full bg-theme-paper-light border border-theme-ink flex items-center justify-center text-theme-ink hover:border-theme-terracotta hover:text-theme-terracotta hover:scale-105 transition-all duration-300"
+                >
+                  <User className="w-5 h-5" />
+                </Link>
+              )}
+              {isAuthenticated ? (
+                <button
+                  onClick={handleLogoutClick}
+                  className="hanko-stamp text-xs tracking-widest hover:bg-theme-terracotta hover:text-theme-paper transition-all duration-300 cursor-pointer"
+                >
+                  LOGOUT
+                </button>
+              ) : (
+                <Link
+                  to="/login"
+                  className="hanko-stamp text-xs tracking-widest hover:bg-theme-terracotta hover:text-theme-paper transition-all duration-300"
+                >
+                  SIGN UP
+                </Link>
+              )}
             </div>
 
             {/* Mobile menu button */}
-            <div className="flex md:hidden">
+            <div className="flex md:hidden items-center space-x-2">
+              <ThemeToggle />
               <button
                 onClick={() => setIsOpen(!isOpen)}
                 className="text-theme-mustard hover:text-theme-text-light focus:outline-none p-2 rounded-md transition-colors"
@@ -172,18 +212,45 @@ export default function Navbar() {
                 ))}
               </div>
 
-              <div className="pt-6 border-t border-theme-ink/35 relative">
-                <Link
-                  to="/login"
-                  className="w-full text-center hanko-stamp py-3 font-serif font-bold uppercase tracking-wider text-xs hover:bg-theme-terracotta hover:text-theme-paper transition-all"
-                >
-                  Access Portal
-                </Link>
+              <div className="pt-6 border-t border-theme-ink/35 relative space-y-3">
+                {isAuthenticated && (
+                  <Link
+                    to="/dashboard"
+                    onClick={() => setIsOpen(false)}
+                    className="w-full block text-center hanko-stamp py-3 font-serif font-bold uppercase tracking-wider text-xs hover:bg-theme-terracotta hover:text-theme-paper transition-all"
+                  >
+                    DASHBOARD
+                  </Link>
+                )}
+                {isAuthenticated ? (
+                  <button
+                    onClick={() => {
+                      handleLogoutClick();
+                      setIsOpen(false);
+                    }}
+                    className="w-full text-center hanko-stamp py-3 font-serif font-bold uppercase tracking-wider text-xs hover:bg-theme-terracotta hover:text-theme-paper transition-all cursor-pointer"
+                  >
+                    LOGOUT
+                  </button>
+                ) : (
+                  <Link
+                    to="/login"
+                    className="w-full text-center hanko-stamp py-3 font-serif font-bold uppercase tracking-wider text-xs hover:bg-theme-terracotta hover:text-theme-paper transition-all"
+                  >
+                    Access Portal
+                  </Link>
+                )}
               </div>
             </motion.div>
           </>
         )}
       </AnimatePresence>
+
+      <ConfirmModal
+        isOpen={isLogoutConfirmOpen}
+        onClose={() => setIsLogoutConfirmOpen(false)}
+        onConfirm={handleConfirmLogout}
+      />
     </>
   );
 }

@@ -11,6 +11,10 @@ import Contact from './pages/Contact';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import AdminDashboard from './pages/AdminDashboard';
+import Safety from './pages/Safety';
+import Kitchen from './pages/Kitchen';
+import Handbook from './pages/Handbook';
+import QuietHours from './pages/QuietHours';
 import { ToastProvider } from './context/ToastContext';
 
 // Scroll to top on route change
@@ -47,6 +51,10 @@ export default function App() {
               <Route path="/login" element={<Login />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/safety" element={<Safety />} />
+              <Route path="/kitchen" element={<Kitchen />} />
+              <Route path="/handbook" element={<Handbook />} />
+              <Route path="/quiet-hours" element={<QuietHours />} />
             </Routes>
           </main>
 

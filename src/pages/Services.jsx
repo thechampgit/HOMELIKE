@@ -1,6 +1,10 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Wifi, ShieldCheck, RefreshCw, BookOpen, Dumbbell, Coffee, Check, Radio } from 'lucide-react';
+import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  Wifi, ShieldCheck, RefreshCw, BookOpen, Dumbbell, Coffee, Check, Radio,
+  X, ChevronLeft, ChevronRight, Image as ImageIcon
+} from 'lucide-react';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -19,7 +23,58 @@ const itemVariants = {
 };
 
 export default function Services() {
+  const [galleryType, setGalleryType] = useState(null); // 'tea' | 'fitness' | 'study' | null
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  const TEA_IMAGES = [
+    { src: '/tea_lounge_3.jpg', caption: 'Earthy ceramic pots and cups in the cozy lounge dining alcove.' },
+    { src: '/tea_lounge_2.jpg', caption: 'Glass teapots with fresh herbs and infusion on bamboo trays.' },
+    { src: '/tea_lounge_1.jpg', caption: 'Polished clay teapot and tea cup on warm cedar table.' },
+    { src: '/tea_lounge_4.jpg', caption: 'Relaxing study snack: freshly baked cookies and iced tea terminal.' }
+  ];
+
+  const FITNESS_IMAGES = [
+    { src: '/fitness_1.jpg', caption: 'Modern glass-walled shipping container Dojo gym set in lush green gardens.' },
+    { src: '/fitness_2.jpg', caption: 'Premium Swedish Eleiko competition barbell weight plates and lifting shoes.' }
+  ];
+
+  const STUDY_IMAGES = [
+    { src: '/study_1.jpg', caption: 'Warm timber study desks under minimalist disk lighting arrays with bookshelves.' },
+    { src: '/study_2.jpg', caption: 'Window-side reading counter with comfortable seating pads and green planters.' },
+    { src: '/study_3.jpg', caption: 'Grand circular bookshelf columns and spiral staircases draped in ivy vines.' },
+    { src: '/study_4.jpg', caption: 'Spacious study hall featuring beanbags and modern wood paneled bookshelves.' }
+  ];
+
+  const activeImages = galleryType === 'tea' ? TEA_IMAGES : galleryType === 'fitness' ? FITNESS_IMAGES : STUDY_IMAGES;
+  const activeTitle = galleryType === 'tea' ? 'Tea Lounge & Culinary Gallery' : galleryType === 'fitness' ? 'Fitness & Zen Dojo Gallery' : 'Silent Study Lounges Gallery';
+  const activeIcon = galleryType === 'tea' ? Coffee : galleryType === 'fitness' ? Dumbbell : BookOpen;
+  const activeLabel = galleryType === 'tea' ? 'TEA & CULINARY' : galleryType === 'fitness' ? 'FITNESS & ZEN' : 'SILENT STUDY';
+
   const coreServices = [
+     {
+      title: 'Tea & Culinary Station',
+      desc: 'Healthy, locally prepared diet options coordinated by our on-site culinary crew. Smart coffee machinery is accessible around the clock.',
+      Icon: Coffee,
+      color: 'text-theme-mustard',
+      specs: ['Organic Tea Pantry', 'Diet Plan Catering', '24/7 Coffee Machine'],
+      stamp: 'OPEN'
+    },
+     {
+      title: 'Silent Study Lounges',
+      desc: 'Quiet rooms configured for deep research work. Equipped with ergonomic seating, paper partition dividers, and secondary power.',
+      Icon: BookOpen,
+      color: 'text-theme-terracotta',
+      specs: ['Ergonomic Seating', 'Shoji Dividers', '24/7 Silent Policy'],
+      stamp: 'QUIET'
+    },
+    {
+      title: 'Fitness & Zen Dojo',
+      desc: 'Quiet training room featuring tatami workout mats, free weights, and cardio decks. Monitored ventilation ensures optimal air quality.',
+      Icon: Dumbbell,
+      color: 'text-theme-sage',
+      specs: ['Tatami Workout Deck', 'Air Quality Loop', 'Dumbbell Selection'],
+      stamp: 'ACTIVE'
+    },
     {
       title: 'Matcha Fiber Internet',
       desc: 'Isolated high-speed lines with built-in backup circuits. Complete coverage throughout private suites, tea gardens, and study cells.',
@@ -43,31 +98,7 @@ export default function Services() {
       color: 'text-theme-mustard',
       specs: ['IoT Queue Status', 'NFC Payment Sync', 'Express Steam Cycle'],
       stamp: 'ACTIVE'
-    },
-    {
-      title: 'Silent Study Lounges',
-      desc: 'Quiet rooms configured for deep research work. Equipped with ergonomic seating, paper partition dividers, and secondary power.',
-      Icon: BookOpen,
-      color: 'text-theme-terracotta',
-      specs: ['Ergonomic Seating', 'Shoji Dividers', '24/7 Silent Policy'],
-      stamp: 'QUIET'
-    },
-    {
-      title: 'Fitness & Zen Dojo',
-      desc: 'Quiet training room featuring tatami workout mats, free weights, and cardio decks. Monitored ventilation ensures optimal air quality.',
-      Icon: Dumbbell,
-      color: 'text-theme-sage',
-      specs: ['Tatami Workout Deck', 'Air Quality Loop', 'Dumbbell Selection'],
-      stamp: 'ACTIVE'
-    },
-    {
-      title: 'Tea & Culinary Station',
-      desc: 'Healthy, locally prepared diet options coordinated by our on-site culinary crew. Smart coffee machinery is accessible around the clock.',
-      Icon: Coffee,
-      color: 'text-theme-mustard',
-      specs: ['Organic Tea Pantry', 'Diet Plan Catering', '24/7 Coffee Machine'],
-      stamp: 'OPEN'
-    },
+    }
   ];
 
   return (
@@ -94,7 +125,7 @@ export default function Services() {
             variants={itemVariants} 
             className="text-4xl sm:text-5xl font-serif font-black text-theme-text-light leading-none"
           >
-            Streamlined <span className="text-theme-terracotta underline decoration-wavy decoration-2 underline-offset-4">Residency Services</span>
+            Smart <span className="text-theme-terracotta underline decoration-wavy decoration-2 underline-offset-4">Residency Services</span>
           </motion.h1>
           
           <motion.p 
@@ -179,13 +210,35 @@ export default function Services() {
                 </div>
 
                 {/* Specs check items */}
-                <div className="pt-6 mt-6 border-t border-theme-ink/15 space-y-2 relative">
-                  {service.specs.map((spec, sIdx) => (
-                    <div key={sIdx} className="flex items-center text-xs text-theme-ink font-serif font-bold">
-                      <Check className="w-3.5 h-3.5 mr-2 text-theme-sage stroke-[3]" />
-                      <span>{spec}</span>
-                    </div>
-                  ))}
+                <div className="pt-6 mt-6 border-t border-theme-ink/15 flex justify-between items-end relative">
+                  <div className="space-y-2">
+                    {service.specs.map((spec, sIdx) => (
+                      <div key={sIdx} className="flex items-center text-xs text-theme-ink font-serif font-bold">
+                        <Check className="w-3.5 h-3.5 mr-2 text-theme-sage stroke-[3]" />
+                        <span>{spec}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {(service.title === 'Tea & Culinary Station' || service.title === 'Fitness & Zen Dojo' || service.title === 'Silent Study Lounges') && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCurrentImageIndex(0);
+                        setGalleryType(
+                          service.title === 'Tea & Culinary Station' 
+                            ? 'tea' 
+                            : service.title === 'Fitness & Zen Dojo' 
+                            ? 'fitness' 
+                            : 'study'
+                        );
+                      }}
+                      className="flex items-center space-x-1.5 px-3 py-1.5 bg-theme-terracotta hover:bg-theme-terracotta-dark text-theme-paper text-[10px] font-serif font-black uppercase tracking-wider rounded border border-theme-ink shadow-[2px_2px_0px_var(--color-theme-ink)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_var(--color-theme-ink)] transition-all cursor-pointer select-none"
+                    >
+                      <ImageIcon className="w-3.5 h-3.5" />
+                      <span>View Gallery</span>
+                    </button>
+                  )}
                 </div>
               </motion.div>
             );
@@ -193,6 +246,118 @@ export default function Services() {
         </section>
 
       </div>
+
+      {/* Gallery Modal rendered via portal to prevent stacking/z-index issues with background layout or footer */}
+      {createPortal(
+        <AnimatePresence>
+          {galleryType && (
+            <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
+              {/* Backdrop */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.6 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setGalleryType(null)}
+                className="absolute inset-0 bg-black/70 backdrop-blur-[2px]"
+              />
+
+              {/* Modal Content Card */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                className="bg-theme-paper border-ink-double rounded-lg w-full max-w-2xl p-6 sm:p-8 relative z-10 text-left shadow-2xl overflow-hidden"
+              >
+                {/* Halftone BG Pattern */}
+                <div className="absolute inset-0 halftone-bg pointer-events-none opacity-10" />
+
+                {/* Close Button */}
+                <button
+                  onClick={() => setGalleryType(null)}
+                  className="absolute top-4 right-4 text-theme-ink-light hover:text-theme-terracotta border border-theme-ink/20 hover:border-theme-terracotta p-1.5 rounded transition-colors cursor-pointer z-20 bg-theme-paper/80"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+
+                {/* Header */}
+                <div className="border-b-2 border-theme-ink pb-4 mb-6 relative z-10 flex justify-between items-end pr-10">
+                  <div>
+                    <span className="text-[9px] font-serif font-bold text-theme-terracotta uppercase tracking-widest">{activeLabel} GALLERY</span>
+                    <h3 className="text-xl font-serif font-black text-theme-ink">{activeTitle}</h3>
+                  </div>
+                </div>
+
+                {/* Image & Slider Container */}
+                <div className="relative aspect-video sm:aspect-[16/9] w-full rounded border border-theme-ink overflow-hidden bg-theme-bg shadow-inner z-10">
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={currentImageIndex}
+                      src={activeImages[currentImageIndex]?.src}
+                      alt={activeImages[currentImageIndex]?.caption}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="w-full h-full object-contain bg-black/95"
+                    />
+                  </AnimatePresence>
+
+                  {/* Left/Right Buttons */}
+                  <button
+                    type="button"
+                    onClick={() => setCurrentImageIndex((prev) => (prev === 0 ? activeImages.length - 1 : prev - 1))}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-theme-paper/90 border border-theme-ink flex items-center justify-center text-theme-ink hover:bg-theme-terracotta hover:text-theme-paper hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer shadow-md"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCurrentImageIndex((prev) => (prev === activeImages.length - 1 ? 0 : prev + 1))}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-theme-paper/90 border border-theme-ink flex items-center justify-center text-theme-ink hover:bg-theme-terracotta hover:text-theme-paper hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer shadow-md"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+
+                  {/* Counter Badge */}
+                  <span className="absolute top-3 left-3 bg-black/60 text-white font-mono text-[10px] px-2 py-0.5 rounded border border-white/20">
+                    {currentImageIndex + 1} / {activeImages.length}
+                  </span>
+                </div>
+
+                {/* Caption Section */}
+                <div className="mt-4 p-4 bg-theme-paper-light border border-theme-ink rounded relative z-10 flex items-start space-x-3">
+                  <div className="w-8 h-8 rounded bg-theme-terracotta/10 border border-theme-terracotta/20 flex items-center justify-center text-theme-terracotta shrink-0 mt-0.5">
+                    {React.createElement(activeIcon, { className: "w-4 h-4" })}
+                  </div>
+                  <div>
+                    <span className="text-[9px] font-serif font-black text-theme-terracotta uppercase tracking-wider block">CAPTION REGISTRY</span>
+                    <p className="text-xs text-theme-ink font-sans font-medium leading-relaxed mt-0.5">
+                      {activeImages[currentImageIndex]?.caption}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Image Previews bar */}
+                <div className="mt-4 flex items-center space-x-2 relative z-10 overflow-x-auto py-1">
+                  {activeImages.map((img, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setCurrentImageIndex(idx)}
+                      className={`relative w-16 h-10 rounded border overflow-hidden shrink-0 transition-all ${
+                        idx === currentImageIndex ? 'border-2 border-theme-terracotta scale-105 shadow-md' : 'border-theme-ink/30 opacity-60 hover:opacity-100'
+                      }`}
+                    >
+                      <img src={img.src} alt="" className="w-full h-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </motion.div>
   );
 }
