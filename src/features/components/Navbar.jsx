@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import ThemeToggle from './ThemeToggle';
 import ConfirmModal from './ConfirmModal';
 
-export default function Navbar() {
+export default function Navbar({ introComplete = true }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
@@ -54,7 +54,11 @@ export default function Navbar() {
 
   return (
     <>
-      <nav
+      <motion.nav
+        key={introComplete ? 'intro-done' : 'intro-active'}
+        initial={{ y: -70, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
           scrolled
             ? 'bg-theme-bg/95 border-b border-theme-ink/80 py-3 shadow-md shadow-black/10'
@@ -149,7 +153,7 @@ export default function Navbar() {
             </div>
           </div>
         </div>
-      </nav>
+      </motion.nav>
 
       {/* Mobile drawer with paper texture */}
       <AnimatePresence>

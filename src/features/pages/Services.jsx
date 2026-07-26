@@ -24,46 +24,46 @@ const itemVariants = {
 
 const WEEKLY_MENU = {
   Monday: [
-    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Idli & Wada', desc: 'Soft steamed rice cakes and crispy lentil fritters served with sambar & coconut chutney.', tags: ['Veg', 'South Indian'], cals: '320 kcal' },
-    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'North Indian Thali', desc: 'Paneer Butter Masala, Dal Makhani, Jeera Rice, Butter Roti, and Gulab Jamun.', tags: ['Veg', 'Thali'], cals: '680 kcal' },
-    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Samosa & Chai', desc: 'Crispy potato-filled pastries served with hot cardamom tea or filter coffee.', tags: ['Veg', 'Snack'], cals: '250 kcal' },
-    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Veg Hakka Noodles', desc: 'Wok-tossed noodles with colorful seasonal vegetables and Paneer Manchurian.', tags: ['Veg', 'Indo-Chinese'], cals: '450 kcal' }
+    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Idli & Wada', desc: 'Soft steamed rice cakes and crispy lentil fritters served with sambar & coconut chutney.', tags: ['Veg', 'South Indian'], cals: '320 kcal', img: '/idli_wada.png' },
+    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'North Indian Thali', desc: 'Paneer Butter Masala, Dal Makhani, Jeera Rice, Butter Roti, and Gulab Jamun.', tags: ['Veg', 'Thali'], cals: '680 kcal', img: '/north_indian_thali.png' },
+    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Samosa & Chai', desc: 'Crispy potato-filled pastries served with hot cardamom tea or filter coffee.', tags: ['Veg', 'Snack'], cals: '250 kcal', img: '/samosa_chai.png' },
+    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Veg Hakka Noodles', desc: 'Wok-tossed noodles with colorful seasonal vegetables and Paneer Manchurian.', tags: ['Veg', 'Indo-Chinese'], cals: '450 kcal', img: '/dinner_meal.png' }
   ],
   Tuesday: [
-    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Masala Dosa', desc: 'Crispy rice crepes filled with spiced potato mash, served with tomato & coconut chutney.', tags: ['Veg', 'Gluten-Free'], cals: '350 kcal' },
-    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'Katsu Curry & Rice', desc: 'Crispy panko-breaded cottage cheese cutlet served with a rich Japanese curry sauce over steamed rice.', tags: ['Veg', 'Japanese Fusion'], cals: '580 kcal' },
-    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Veg Cutlet & Tea', desc: 'Pan-fried beetroot and mixed vegetable patties, served with mint chutney and ginger tea.', tags: ['Veg', 'Snack'], cals: '210 kcal' },
-    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Phulka & Aloo Gobi', desc: 'Freshly puffed soft rotis served with homestyle potato-cauliflower sabzi and yellow Moong Dal.', tags: ['Veg', 'Comfort Food'], cals: '420 kcal' }
+    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Masala Dosa', desc: 'Crispy rice crepes filled with spiced potato mash, served with tomato & coconut chutney.', tags: ['Veg', 'Gluten-Free'], cals: '350 kcal', img: '/masala_dosa.png' },
+    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'Katsu Curry & Rice', desc: 'Crispy panko-breaded cottage cheese cutlet served with a rich Japanese curry sauce over steamed rice.', tags: ['Veg', 'Japanese Fusion'], cals: '580 kcal', img: '/katsu_curry.png' },
+    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Veg Cutlet & Tea', desc: 'Pan-fried beetroot and mixed vegetable patties, served with mint chutney and ginger tea.', tags: ['Veg', 'Snack'], cals: '210 kcal', img: '/hitea_meal.png' },
+    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Phulka & Aloo Gobi', desc: 'Freshly puffed soft rotis served with homestyle potato-cauliflower sabzi and yellow Moong Dal.', tags: ['Veg', 'Comfort Food'], cals: '420 kcal', img: '/dinner_meal.png' }
   ],
   Wednesday: [
-    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Aloo Paratha', desc: 'Griddle-roasted flatbreads stuffed with spiced mashed potato, served with fresh curd and pickles.', tags: ['Veg', 'North Indian'], cals: '420 kcal' },
-    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'Hyderabadi Veg Biryani', desc: 'Fragrant basmati rice cooked with exotic vegetables and spices, served with Mirchi ka Salan and Raita.', tags: ['Veg', 'Spicy'], cals: '650 kcal' },
-    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Dhokla & Filter Coffee', desc: 'Steamed, fluffy chickpea flour cakes tempered with mustard seeds and curry leaves.', tags: ['Veg', 'Light'], cals: '180 kcal' },
-    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Shahi Paneer & Naan', desc: 'Rich cottage cheese cubes cooked in a creamy tomato-cashew gravy, served with garlic naan.', tags: ['Veg', 'Festive'], cals: '620 kcal' }
+    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Aloo Paratha', desc: 'Griddle-roasted flatbreads stuffed with spiced mashed potato, served with fresh curd and pickles.', tags: ['Veg', 'North Indian'], cals: '420 kcal', img: '/aloo_paratha.png' },
+    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'Hyderabadi Veg Biryani', desc: 'Fragrant basmati rice cooked with exotic vegetables and spices, served with Mirchi ka Salan and Raita.', tags: ['Veg', 'Spicy'], cals: '650 kcal', img: '/veg_biryani.png' },
+    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Dhokla & Filter Coffee', desc: 'Steamed, fluffy chickpea flour cakes tempered with mustard seeds and curry leaves.', tags: ['Veg', 'Light'], cals: '180 kcal', img: '/tea_lounge_2.jpg' },
+    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Shahi Paneer & Naan', desc: 'Rich cottage cheese cubes cooked in a creamy tomato-cashew gravy, served with garlic naan.', tags: ['Veg', 'Festive'], cals: '620 kcal', img: '/dinner_meal.png' }
   ],
   Thursday: [
-    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Poha & Jalebi', desc: 'Flattened rice flakes tempered with mustard seeds, turmeric, and peanuts, served with crispy sweet jalebis.', tags: ['Veg', 'Indori Special'], cals: '380 kcal' },
-    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'Rajma Chawal', desc: 'Slow-cooked red kidney beans in a thick tomato-onion gravy, served over steaming hot basmati rice.', tags: ['Veg', 'Comfort Food'], cals: '520 kcal' },
-    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Medu Wada & Tea', desc: 'Crispy, savory lentil donuts served with coconut chutney and hot milk tea.', tags: ['Veg', 'South Indian'], cals: '240 kcal' },
-    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Noodle Soup & Dumplings', desc: 'Comforting hot ramen broth with wheat noodles, pak choi, tofu, and steamed vegetable gyozas.', tags: ['Veg', 'Japanese Comfort'], cals: '410 kcal' }
+    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Poha & Jalebi', desc: 'Flattened rice flakes tempered with mustard seeds, turmeric, and peanuts, served with crispy sweet jalebis.', tags: ['Veg', 'Indori Special'], cals: '380 kcal', img: '/poha_jalebi.png' },
+    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'Rajma Chawal', desc: 'Slow-cooked red kidney beans in a thick tomato-onion gravy, served over steaming hot basmati rice.', tags: ['Veg', 'Comfort Food'], cals: '520 kcal', img: '/lunch_meal.png' },
+    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Medu Wada & Tea', desc: 'Crispy, savory lentil donuts served with coconut chutney and hot milk tea.', tags: ['Veg', 'South Indian'], cals: '240 kcal', img: '/idli_wada.png' },
+    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Noodle Soup & Dumplings', desc: 'Comforting hot ramen broth with wheat noodles, pak choi, tofu, and steamed vegetable gyozas.', tags: ['Veg', 'Japanese Comfort'], cals: '410 kcal', img: '/tea_lounge_1.jpg' }
   ],
   Friday: [
-    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Uttapam Trio', desc: 'Thick rice pancakes topped with onion, tomato, and capsicum, served with gun powder and ghee.', tags: ['Veg', 'South Indian'], cals: '340 kcal' },
-    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'Chole Bhature', desc: 'Spiced chickpea curry served with puffed deep-fried leavened bread, sliced onions, and green chilies.', tags: ['Veg', 'Rich'], cals: '720 kcal' },
-    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Matcha Cake & Cookies', desc: 'Delicate green tea castella cake served with butter shortbread cookies and warm matcha tea.', tags: ['Veg', 'Sweet'], cals: '290 kcal' },
-    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Kadai Paneer & Roti', desc: 'Stir-fried cottage cheese and bell peppers in a freshly ground spice mix, served with hot tandoori roti.', tags: ['Veg', 'North Indian'], cals: '480 kcal' }
+    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Uttapam Trio', desc: 'Thick rice pancakes topped with onion, tomato, and capsicum, served with gun powder and ghee.', tags: ['Veg', 'South Indian'], cals: '340 kcal', img: '/masala_dosa.png' },
+    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'Chole Bhature', desc: 'Spiced chickpea curry served with puffed deep-fried leavened bread, sliced onions, and green chilies.', tags: ['Veg', 'Rich'], cals: '720 kcal', img: '/north_indian_thali.png' },
+    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Matcha Cake & Cookies', desc: 'Delicate green tea castella cake served with butter shortbread cookies and warm matcha tea.', tags: ['Veg', 'Sweet'], cals: '290 kcal', img: '/tea_lounge_4.jpg' },
+    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Kadai Paneer & Roti', desc: 'Stir-fried cottage cheese and bell peppers in a freshly ground spice mix, served with hot tandoori roti.', tags: ['Veg', 'North Indian'], cals: '480 kcal', img: '/dinner_meal.png' }
   ],
   Saturday: [
-    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Poori Bhaji', desc: 'Golden fried whole wheat bread served with spiced potato gravy and sweet halwa.', tags: ['Veg', 'Weekend Special'], cals: '460 kcal' },
-    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'Paneer Pulao & Dal Tadka', desc: 'Fragrant basmati rice tossed with paneer cubes and mild spices, paired with smoky yellow dal.', tags: ['Veg', 'Healthy'], cals: '540 kcal' },
-    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Paneer Pakora & Chai', desc: 'Batter-fried cottage cheese fritters served with tasty tamarind chutney and hot adrak chai.', tags: ['Veg', 'Crispy'], cals: '310 kcal' },
-    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Pasta Primavera', desc: 'Penne pasta tossed in a creamy alfredo sauce with broccoli, bell peppers, and mushrooms, served with garlic bread.', tags: ['Veg', 'Italian'], cals: '590 kcal' }
+    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Poori Bhaji', desc: 'Golden fried whole wheat bread served with spiced potato gravy and sweet halwa.', tags: ['Veg', 'Weekend Special'], cals: '460 kcal', img: '/aloo_paratha.png' },
+    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'Paneer Pulao & Dal Tadka', desc: 'Fragrant basmati rice tossed with paneer cubes and mild spices, paired with smoky yellow dal.', tags: ['Veg', 'Healthy'], cals: '540 kcal', img: '/lunch_meal.png' },
+    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Paneer Pakora & Chai', desc: 'Batter-fried cottage cheese fritters served with tasty tamarind chutney and hot adrak chai.', tags: ['Veg', 'Crispy'], cals: '310 kcal', img: '/samosa_chai.png' },
+    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Pasta Primavera', desc: 'Penne pasta tossed in a creamy alfredo sauce with broccoli, bell peppers, and mushrooms, served with garlic bread.', tags: ['Veg', 'Italian'], cals: '590 kcal', img: '/dinner_meal.png' }
   ],
   Sunday: [
-    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Veg Sandwich & Juice', desc: 'Grilled club sandwich filled with cucumber, tomatoes, cheese, and mint pesto, served with fresh orange juice.', tags: ['Veg', 'Fresh'], cals: '310 kcal' },
-    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'Paneer Makhani Biryani', desc: 'Layered rice and tender cottage cheese in a butter gravy, slow-cooked in dum style, served with raita.', tags: ['Veg', 'Weekend Feast'], cals: '690 kcal' },
-    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Pav Bhaji', desc: 'Thick vegetable curry mash prepared in butter and served with soft toasted dinner rolls.', tags: ['Veg', 'Mumbai Special'], cals: '420 kcal' },
-    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Khichdi & Kadhi', desc: 'Light, comforting yellow lentil and rice mash served with spiced yogurt kadhi, roasted papad, and ghee.', tags: ['Veg', 'Light Dinner'], cals: '330 kcal' }
+    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Veg Sandwich & Juice', desc: 'Grilled club sandwich filled with cucumber, tomatoes, cheese, and mint pesto, served with fresh orange juice.', tags: ['Veg', 'Fresh'], cals: '310 kcal', img: '/veg_sandwich.png' },
+    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'Paneer Makhani Biryani', desc: 'Layered rice and tender cottage cheese in a butter gravy, slow-cooked in dum style, served with raita.', tags: ['Veg', 'Weekend Feast'], cals: '690 kcal', img: '/veg_biryani.png' },
+    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Pav Bhaji', desc: 'Thick vegetable curry mash prepared in butter and served with soft toasted dinner rolls.', tags: ['Veg', 'Mumbai Special'], cals: '420 kcal', img: '/hitea_meal.png' },
+    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Khichdi & Kadhi', desc: 'Light, comforting yellow lentil and rice mash served with spiced yogurt kadhi, roasted papad, and ghee.', tags: ['Veg', 'Light Dinner'], cals: '330 kcal', img: '/dinner_meal.png' }
   ]
 };
 
@@ -486,14 +486,14 @@ export default function Services() {
                 </div>
 
                 {/* Day Selector Tabs */}
-                <div className="relative z-10 flex border-b border-theme-ink/20 overflow-x-auto pb-px scrollbar-none gap-2 mb-6">
+                <div className="relative z-10 flex border-b border-theme-ink/20 overflow-x-auto pb-3 pt-2 scrollbar-none gap-2 mb-6 min-h-[50px] items-end">
                   {Object.keys(WEEKLY_MENU).map((day) => {
                     const isActive = day === selectedMenuDay;
                     return (
                       <button
                         key={day}
                         onClick={() => setSelectedMenuDay(day)}
-                        className={`px-4 py-2 text-xs font-serif font-black uppercase tracking-wider rounded-t border transition-all cursor-pointer whitespace-nowrap ${
+                        className={`h-9 flex items-center justify-center px-4 text-xs font-serif font-black uppercase tracking-wider rounded-t border transition-all cursor-pointer whitespace-nowrap ${
                           isActive
                             ? 'bg-theme-terracotta text-theme-paper border-theme-ink border-b-theme-terracotta shadow-[2px_-2px_0px_var(--color-theme-ink)]'
                             : 'bg-theme-paper-light text-theme-ink-light border-theme-ink/30 border-b-transparent hover:text-theme-ink hover:bg-theme-paper'
@@ -537,12 +537,25 @@ export default function Services() {
                             </span>
                           </div>
 
-                          {/* Meal Title & Description */}
-                          <div className="space-y-1">
-                            <h4 className="text-base font-serif font-black text-theme-ink">{meal.name}</h4>
-                            <p className="text-xs text-theme-ink-light leading-relaxed font-sans font-medium">
-                              {meal.desc}
-                            </p>
+                          {/* Flex container for side-by-side smaller image and details */}
+                          <div className="flex gap-4 items-start pt-1">
+                            {/* Meal Image */}
+                            <div className="w-20 sm:w-24 aspect-square shrink-0 rounded overflow-hidden border border-theme-ink relative shadow-[1.5px_1.5px_0px_var(--color-theme-ink)]">
+                              <img 
+                                src={meal.img}
+                                alt={meal.name}
+                                className="w-full h-full object-cover"
+                              />
+                              <div className="absolute inset-0 halftone-bg pointer-events-none opacity-20" />
+                            </div>
+
+                            {/* Meal Title & Description */}
+                            <div className="space-y-1 flex-grow">
+                              <h4 className="text-sm sm:text-base font-serif font-black text-theme-ink leading-tight">{meal.name}</h4>
+                              <p className="text-[11px] sm:text-xs text-theme-ink-light leading-relaxed font-sans font-medium">
+                                {meal.desc}
+                              </p>
+                            </div>
                           </div>
                         </div>
 

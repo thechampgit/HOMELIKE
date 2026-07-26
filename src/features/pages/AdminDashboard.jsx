@@ -7,8 +7,8 @@ import {
   Search, RefreshCw, BarChart, UserCheck, ShieldAlert, ArrowRight, FileText
 } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
-import Skeleton from '../components/ui/Skeleton';
-import EmptyState from '../components/ui/EmptyState';
+import Skeleton from '../ui/Skeleton';
+import EmptyState from '../ui/EmptyState';
 import ConfirmModal from '../components/ConfirmModal';
 
 export default function AdminDashboard() {

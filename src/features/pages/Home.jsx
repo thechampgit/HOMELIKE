@@ -19,9 +19,10 @@ const itemVariants = {
   visible: { y: 0, opacity: 1, transition: { type: 'spring', stiffness: 100 } },
 };
 
-export default function Home() {
+export default function Home({ introComplete = true }) {
   return (
     <motion.div
+      key={introComplete ? 'intro-done' : 'intro-active'}
       variants={containerVariants}
       initial="hidden"
       animate="visible"

@@ -8,8 +8,8 @@ import {
   Camera, X
 } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
-import Skeleton from '../components/ui/Skeleton';
-import EmptyState from '../components/ui/EmptyState';
+import Skeleton from '../ui/Skeleton';
+import EmptyState from '../ui/EmptyState';
 
 // Japanese-themed vector avatar motifs (Sakura, Fuji, Bonsai, Torii)
 const SAKURA_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f1a7a6"/><circle cx="50" cy="50" r="35" fill="#c23c21" opacity="0.15"/><path d="M50 15 C47 30 35 30 38 45 C32 45 20 38 25 50 C20 62 32 55 38 55 C35 70 47 70 50 85 C53 70 65 70 62 55 C68 55 80 62 75 50 C80 38 68 45 62 45 C65 30 53 30 50 15 Z" fill="#c23c21"/><circle cx="50" cy="50" r="6" fill="#e5b567"/></svg>`;
