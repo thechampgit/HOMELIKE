@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Wifi, ShieldCheck, RefreshCw, BookOpen, Dumbbell, Coffee, Check, Radio,
-  X, ChevronLeft, ChevronRight, Image as ImageIcon
+  X, ChevronLeft, ChevronRight, Image as ImageIcon, Utensils
 } from 'lucide-react';
 
 const containerVariants = {
@@ -22,9 +22,67 @@ const itemVariants = {
   visible: { y: 0, opacity: 1, transition: { type: 'spring', stiffness: 100 } },
 };
 
+const WEEKLY_MENU = {
+  Monday: [
+    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Idli & Wada', desc: 'Soft steamed rice cakes and crispy lentil fritters served with sambar & coconut chutney.', tags: ['Veg', 'South Indian'], cals: '320 kcal' },
+    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'North Indian Thali', desc: 'Paneer Butter Masala, Dal Makhani, Jeera Rice, Butter Roti, and Gulab Jamun.', tags: ['Veg', 'Thali'], cals: '680 kcal' },
+    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Samosa & Chai', desc: 'Crispy potato-filled pastries served with hot cardamom tea or filter coffee.', tags: ['Veg', 'Snack'], cals: '250 kcal' },
+    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Veg Hakka Noodles', desc: 'Wok-tossed noodles with colorful seasonal vegetables and Paneer Manchurian.', tags: ['Veg', 'Indo-Chinese'], cals: '450 kcal' }
+  ],
+  Tuesday: [
+    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Masala Dosa', desc: 'Crispy rice crepes filled with spiced potato mash, served with tomato & coconut chutney.', tags: ['Veg', 'Gluten-Free'], cals: '350 kcal' },
+    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'Katsu Curry & Rice', desc: 'Crispy panko-breaded cottage cheese cutlet served with a rich Japanese curry sauce over steamed rice.', tags: ['Veg', 'Japanese Fusion'], cals: '580 kcal' },
+    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Veg Cutlet & Tea', desc: 'Pan-fried beetroot and mixed vegetable patties, served with mint chutney and ginger tea.', tags: ['Veg', 'Snack'], cals: '210 kcal' },
+    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Phulka & Aloo Gobi', desc: 'Freshly puffed soft rotis served with homestyle potato-cauliflower sabzi and yellow Moong Dal.', tags: ['Veg', 'Comfort Food'], cals: '420 kcal' }
+  ],
+  Wednesday: [
+    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Aloo Paratha', desc: 'Griddle-roasted flatbreads stuffed with spiced mashed potato, served with fresh curd and pickles.', tags: ['Veg', 'North Indian'], cals: '420 kcal' },
+    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'Hyderabadi Veg Biryani', desc: 'Fragrant basmati rice cooked with exotic vegetables and spices, served with Mirchi ka Salan and Raita.', tags: ['Veg', 'Spicy'], cals: '650 kcal' },
+    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Dhokla & Filter Coffee', desc: 'Steamed, fluffy chickpea flour cakes tempered with mustard seeds and curry leaves.', tags: ['Veg', 'Light'], cals: '180 kcal' },
+    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Shahi Paneer & Naan', desc: 'Rich cottage cheese cubes cooked in a creamy tomato-cashew gravy, served with garlic naan.', tags: ['Veg', 'Festive'], cals: '620 kcal' }
+  ],
+  Thursday: [
+    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Poha & Jalebi', desc: 'Flattened rice flakes tempered with mustard seeds, turmeric, and peanuts, served with crispy sweet jalebis.', tags: ['Veg', 'Indori Special'], cals: '380 kcal' },
+    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'Rajma Chawal', desc: 'Slow-cooked red kidney beans in a thick tomato-onion gravy, served over steaming hot basmati rice.', tags: ['Veg', 'Comfort Food'], cals: '520 kcal' },
+    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Medu Wada & Tea', desc: 'Crispy, savory lentil donuts served with coconut chutney and hot milk tea.', tags: ['Veg', 'South Indian'], cals: '240 kcal' },
+    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Noodle Soup & Dumplings', desc: 'Comforting hot ramen broth with wheat noodles, pak choi, tofu, and steamed vegetable gyozas.', tags: ['Veg', 'Japanese Comfort'], cals: '410 kcal' }
+  ],
+  Friday: [
+    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Uttapam Trio', desc: 'Thick rice pancakes topped with onion, tomato, and capsicum, served with gun powder and ghee.', tags: ['Veg', 'South Indian'], cals: '340 kcal' },
+    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'Chole Bhature', desc: 'Spiced chickpea curry served with puffed deep-fried leavened bread, sliced onions, and green chilies.', tags: ['Veg', 'Rich'], cals: '720 kcal' },
+    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Matcha Cake & Cookies', desc: 'Delicate green tea castella cake served with butter shortbread cookies and warm matcha tea.', tags: ['Veg', 'Sweet'], cals: '290 kcal' },
+    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Kadai Paneer & Roti', desc: 'Stir-fried cottage cheese and bell peppers in a freshly ground spice mix, served with hot tandoori roti.', tags: ['Veg', 'North Indian'], cals: '480 kcal' }
+  ],
+  Saturday: [
+    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Poori Bhaji', desc: 'Golden fried whole wheat bread served with spiced potato gravy and sweet halwa.', tags: ['Veg', 'Weekend Special'], cals: '460 kcal' },
+    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'Paneer Pulao & Dal Tadka', desc: 'Fragrant basmati rice tossed with paneer cubes and mild spices, paired with smoky yellow dal.', tags: ['Veg', 'Healthy'], cals: '540 kcal' },
+    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Paneer Pakora & Chai', desc: 'Batter-fried cottage cheese fritters served with tasty tamarind chutney and hot adrak chai.', tags: ['Veg', 'Crispy'], cals: '310 kcal' },
+    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Pasta Primavera', desc: 'Penne pasta tossed in a creamy alfredo sauce with broccoli, bell peppers, and mushrooms, served with garlic bread.', tags: ['Veg', 'Italian'], cals: '590 kcal' }
+  ],
+  Sunday: [
+    { type: 'Breakfast', time: '08:00 AM - 09:30 AM', name: 'Veg Sandwich & Juice', desc: 'Grilled club sandwich filled with cucumber, tomatoes, cheese, and mint pesto, served with fresh orange juice.', tags: ['Veg', 'Fresh'], cals: '310 kcal' },
+    { type: 'Lunch', time: '01:00 PM - 02:30 PM', name: 'Paneer Makhani Biryani', desc: 'Layered rice and tender cottage cheese in a butter gravy, slow-cooked in dum style, served with raita.', tags: ['Veg', 'Weekend Feast'], cals: '690 kcal' },
+    { type: 'Hi-Tea', time: '05:00 PM - 06:00 PM', name: 'Pav Bhaji', desc: 'Thick vegetable curry mash prepared in butter and served with soft toasted dinner rolls.', tags: ['Veg', 'Mumbai Special'], cals: '420 kcal' },
+    { type: 'Dinner', time: '08:30 PM - 10:00 PM', name: 'Khichdi & Kadhi', desc: 'Light, comforting yellow lentil and rice mash served with spiced yogurt kadhi, roasted papad, and ghee.', tags: ['Veg', 'Light Dinner'], cals: '330 kcal' }
+  ]
+};
+
 export default function Services() {
   const [galleryType, setGalleryType] = useState(null); // 'tea' | 'fitness' | 'study' | null
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [selectedMenuDay, setSelectedMenuDay] = useState('Monday');
+
+  useEffect(() => {
+    if (galleryType || isMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [galleryType, isMenuOpen]);
 
   const TEA_IMAGES = [
     { src: '/tea_lounge_3.jpg', caption: 'Earthy ceramic pots and cups in the cozy lounge dining alcove.' },
@@ -58,6 +116,14 @@ export default function Services() {
       color: 'text-theme-mustard',
       specs: ['Organic Tea Pantry', 'Diet Plan Catering', '24/7 Coffee Machine'],
       stamp: 'OPEN'
+    },
+    {
+      title: 'Mess Dining Service',
+      desc: 'Authentic, freshly prepared meals served four times daily. A healthy balanced diet curated by certified nutritionists to feel just like home.',
+      Icon: Utensils,
+      color: 'text-theme-terracotta',
+      specs: ['4-Meal Daily Loop', 'Dietary Customization', 'Hygiene-Certified Kitchen'],
+      stamp: 'DINING'
     },
      {
       title: 'Silent Study Lounges',
@@ -239,6 +305,19 @@ export default function Services() {
                       <span>View Gallery</span>
                     </button>
                   )}
+
+                  {service.title === 'Mess Dining Service' && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsMenuOpen(true);
+                      }}
+                      className="flex items-center space-x-1.5 px-3 py-1.5 bg-theme-terracotta hover:bg-theme-terracotta-dark text-theme-paper text-[10px] font-serif font-black uppercase tracking-wider rounded border border-theme-ink shadow-[2px_2px_0px_var(--color-theme-ink)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0px_var(--color-theme-ink)] transition-all cursor-pointer select-none"
+                    >
+                      <Utensils className="w-3.5 h-3.5" />
+                      <span>View Meal Menu</span>
+                    </button>
+                  )}
                 </div>
               </motion.div>
             );
@@ -352,6 +431,145 @@ export default function Services() {
                     </button>
                   ))}
                 </div>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
+
+      {/* Menu Modal */}
+      {createPortal(
+        <AnimatePresence>
+          {isMenuOpen && (
+            <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
+              {/* Backdrop */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.6 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setIsMenuOpen(false)}
+                className="absolute inset-0 bg-black/70 backdrop-blur-[2px]"
+              />
+
+              {/* Modal Content Card */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                className="bg-theme-paper border-ink-double rounded-lg w-full max-w-4xl p-6 sm:p-8 relative z-10 text-left shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+              >
+                {/* Halftone BG Pattern */}
+                <div className="absolute inset-0 halftone-bg pointer-events-none opacity-10" />
+
+                {/* Close Button */}
+                <button
+                  onClick={() => setIsMenuOpen(false)}
+                  className="absolute top-4 right-4 text-theme-ink-light hover:text-theme-terracotta border border-theme-ink/20 hover:border-theme-terracotta p-1.5 rounded transition-colors cursor-pointer z-20 bg-theme-paper/80"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+
+                {/* Header */}
+                <div className="border-b-2 border-theme-ink pb-4 mb-6 relative z-10 flex flex-col sm:flex-row justify-between items-start sm:items-end pr-10 gap-2">
+                  <div>
+                    <span className="text-[9px] font-serif font-bold text-theme-terracotta uppercase tracking-widest flex items-center">
+                      <Utensils className="w-3.5 h-3.5 mr-1 text-theme-terracotta" />
+                      HOMELIKE KITCHEN REGISTRY
+                    </span>
+                    <h3 className="text-2xl font-serif font-black text-theme-ink">Four-Meals-a-Day Menu</h3>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-[10px] font-mono text-theme-ink-light block">HEALTHY & BALANCED COHORT DIET</span>
+                    <span className="text-xs text-theme-sage font-bold font-serif">✓ 100% Organic & Locally Sourced</span>
+                  </div>
+                </div>
+
+                {/* Day Selector Tabs */}
+                <div className="relative z-10 flex border-b border-theme-ink/20 overflow-x-auto pb-px scrollbar-none gap-2 mb-6">
+                  {Object.keys(WEEKLY_MENU).map((day) => {
+                    const isActive = day === selectedMenuDay;
+                    return (
+                      <button
+                        key={day}
+                        onClick={() => setSelectedMenuDay(day)}
+                        className={`px-4 py-2 text-xs font-serif font-black uppercase tracking-wider rounded-t border transition-all cursor-pointer whitespace-nowrap ${
+                          isActive
+                            ? 'bg-theme-terracotta text-theme-paper border-theme-ink border-b-theme-terracotta shadow-[2px_-2px_0px_var(--color-theme-ink)]'
+                            : 'bg-theme-paper-light text-theme-ink-light border-theme-ink/30 border-b-transparent hover:text-theme-ink hover:bg-theme-paper'
+                        }`}
+                      >
+                        {day}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Meals Grid */}
+                <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6 overflow-y-auto pr-1 flex-grow">
+                  {WEEKLY_MENU[selectedMenuDay].map((meal, index) => {
+                    // Decide color badge based on meal type
+                    const badgeStyles = 
+                      meal.type === 'Breakfast' 
+                        ? { bg: 'bg-theme-mustard/15 border-theme-mustard/35 text-theme-mustard', color: 'text-theme-mustard' }
+                        : meal.type === 'Lunch'
+                        ? { bg: 'bg-theme-terracotta/10 border-theme-terracotta/30 text-theme-terracotta', color: 'text-theme-terracotta' }
+                        : meal.type === 'Hi-Tea'
+                        ? { bg: 'bg-theme-sage/15 border-theme-sage/35 text-theme-sage', color: 'text-theme-sage' }
+                        : { bg: 'bg-theme-violet/10 border-theme-violet/30 text-theme-violet', color: 'text-theme-violet' };
+
+                    return (
+                      <motion.div
+                        key={meal.type}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: index * 0.05 }}
+                        className="bg-theme-paper-light border border-theme-ink rounded-lg p-5 flex flex-col justify-between shadow-[3px_3px_0px_var(--color-theme-ink)] hover:shadow-[4px_4px_0px_var(--color-theme-ink)] transition-all duration-200"
+                      >
+                        <div className="space-y-3">
+                          {/* Meal Type Header & Timings */}
+                          <div className="flex justify-between items-center border-b border-theme-ink/10 pb-2">
+                            <span className={`px-2 py-0.5 text-[9px] font-serif font-black uppercase tracking-wider rounded border ${badgeStyles.bg}`}>
+                              {meal.type}
+                            </span>
+                            <span className="text-[10px] font-mono text-theme-ink-light">
+                              {meal.time}
+                            </span>
+                          </div>
+
+                          {/* Meal Title & Description */}
+                          <div className="space-y-1">
+                            <h4 className="text-base font-serif font-black text-theme-ink">{meal.name}</h4>
+                            <p className="text-xs text-theme-ink-light leading-relaxed font-sans font-medium">
+                              {meal.desc}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Badges and Calories */}
+                        <div className="mt-4 pt-3 border-t border-theme-ink/10 flex justify-between items-center">
+                          <div className="flex flex-wrap gap-1.5">
+                            {meal.tags.map((tag) => (
+                              <span key={tag} className="text-[9px] font-serif font-bold text-theme-ink-light border border-theme-ink/20 px-1.5 py-0.5 rounded bg-theme-paper">
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                          <span className="text-[10px] font-mono font-bold text-theme-sage">
+                            {meal.cals}
+                          </span>
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+
+                {/* Footer disclaimer inside modal */}
+                <div className="border-t border-theme-ink/20 pt-4 mt-6 relative z-10 flex flex-col sm:flex-row justify-between items-center gap-2 text-[10px] text-theme-ink-light font-serif">
+                  <span>* Subject to change based on seasonal availability of local organic produce.</span>
+                  <span className="font-bold">HANKO STAMP DEPT OF QUALITY CONTROL</span>
+                </div>
+
               </motion.div>
             </div>
           )}
